@@ -1,10 +1,11 @@
 """Academic Agent - Streamlit app.
 
-Two tools:
+Three tools:
 1. Thesis Qualification Checker - upload university guidelines + a thesis,
    get a qualification verdict, acceptance percentage, and a full report.
 2. Exam Auto-Grader - upload questions, an answer key, and a student's
    answers, get a score, pass/fail, and per-question feedback.
+3. Score Card Generator - the score-card-generator web app, embedded.
 """
 from __future__ import annotations
 
@@ -34,7 +35,7 @@ render_header("Academic Agent")
 
 tool_choice = st.sidebar.radio(
     "Choose a tool",
-    ["🎓 Thesis Qualification Checker", "📝 Exam Auto-Grader"],
+    ["🎓 Thesis Qualification Checker", "📝 Exam Auto-Grader", "🪪 Score Card Generator"],
 )
 tool = tool_choice.split(" ", 1)[1]
 
@@ -183,6 +184,20 @@ def _read_uploads_multi(label: str, key: str):
         parts.append(f"--- {uploaded.name} ---\n{text}")
     return "\n\n".join(parts)
 
+
+# The Score Card Generator is its own static web app (repo score-card-generator, hosted on Vercel).
+# It runs entirely in the browser, so it's embedded here rather than rebuilt in Python.
+SCORE_CARD_URL = "https://score-card-generator.vercel.app/"
+
+if tool == "Score Card Generator":
+    st.header("Score Card Generator")
+    st.write(
+        "Pick the university, upload the marks Excel and download the score cards as PDFs. "
+        "The Excel stays in your browser and is not uploaded anywhere."
+    )
+    st.link_button("Open in a new tab", SCORE_CARD_URL)
+    st.iframe(SCORE_CARD_URL, height=1600)
+    st.stop()
 
 if tool == "Thesis Qualification Checker":
     st.header("Thesis Qualification Checker")

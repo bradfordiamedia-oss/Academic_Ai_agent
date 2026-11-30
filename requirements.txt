@@ -1,4 +1,4 @@
-streamlit>=1.43
+streamlit>=1.61  # st.iframe (Score Card page)
 anthropic>=0.34
 python-docx>=1.1
 pdfplumber>=0.11
