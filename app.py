@@ -185,9 +185,9 @@ def _read_uploads_multi(label: str, key: str):
     return "\n\n".join(parts)
 
 
-# The Score Card Generator is its own static web app (repo score-card-generator, hosted on Vercel).
+# The Score Card Generator is its own static web app (hosted on Tasjeel cPanel at academics.bradfordia.org).
 # It runs entirely in the browser, so it's embedded here rather than rebuilt in Python.
-SCORE_CARD_URL = "https://score-card-generator.vercel.app/"
+SCORE_CARD_URL = "https://academics.bradfordia.org/"
 
 if tool == "Score Card Generator":
     st.header("Score Card Generator")
